@@ -1,0 +1,14 @@
+# Mengaktifkan Opsi dan Rewrite Engine
+Options -MultiViews
+RewriteEngine On
+
+# Menentukan basis URL untuk rewrite (PENTING!)
+# Sesuaikan jika nama folder Anda berbeda
+RewriteBase /Tubes-RPW-2/public/
+
+# Kondisi: jangan rewrite jika request adalah untuk file atau direktori yang sudah ada
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Aturan Rewrite Utama dengan flag [QSA] untuk mempertahankan parameter URL
+RewriteRule ^(.*)$ index.php?url=$1 [QSA,L]
